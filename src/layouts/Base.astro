@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/bodoni-moda/index.css';
+import '@fontsource-variable/figtree/index.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  /** Keeps unfinished pages out of search results. */
+  draft: boolean;
+  structuredData: Record<string, unknown>;
+}
+const { title, description, image, draft, structuredData } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(`${base}/`, Astro.site).href;
+const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0b0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={json} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

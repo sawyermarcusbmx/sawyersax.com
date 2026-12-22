@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { bookingBody, mailtoLink, readableDate } from '../src/lib/booking.ts';
+import { emailAddress, hasPlaceholder, isPlaceholder, phoneDigits, textList, webUrl } from '../src/lib/content.ts';
+import { parseMedia } from '../src/lib/media.ts';
+
+const ID = 'aBcDeFgH_-1';
+
+test('reads every common YouTube link shape', () => {
+  for (const link of [
+    `https://www.youtube.com/watch?v=${ID}&t=30s`,
+    `https://m.youtube.com/watch?app=desktop&v=${ID}`,
+    `https://music.youtube.com/watch?v=${ID}`,
+    `https://youtu.be/${ID}?si=xyz`,
+    `youtube.com/shorts/${ID}`,
+    `https://www.youtube.com/live/${ID}`,
+    `  https://www.youtube.com/embed/${ID}  `,
+  ]) assert.equal(parseMedia(link)?.videoId, ID, link);
+});
+
+test('reads playlists, Spotify and Apple Music', () => {
+  assert.match(parseMedia('https://www.youtube.com/playlist?list=PL1234567890ab')!.embed, /videoseries\?list=PL1234567890ab$/);
+  assert.equal(parseMedia('https://open.spotify.com/intl-de/track/abc123?si=1')!.embed, 'https://open.spotify.com/embed/track/abc123');
+  assert.equal(parseMedia('https://music.apple.com/us/album/x/123?i=456')!.embed, 'https://embed.music.apple.com/us/album/x/123?i=456');
+});
+
+test('rejects bad links instead of throwing', () => {
+  for (const link of ['', null, undefined, 42, '[YouTube link]', 'nope', 'https://', 'javascript:alert(1)',
+    'https://youtube.com/@channel', 'https://youtu.be/short', `https://youtube.com.evil.com/watch?v=${ID}`]) {
+    assert.equal(parseMedia(link), null, String(link));
+  }
+});
+
+test('cleans web addresses, phones and emails', () => {
+  assert.equal(webUrl('instagram.com/someone'), 'https://instagram.com/someone');
+  assert.equal(webUrl('javascript:alert(1)'), null);
+  assert.equal(phoneDigits('(555) 010-0199'), '+15550100199');
+  assert.equal(phoneDigits('+44 20 7946 0000'), '+442079460000');
+  assert.equal(phoneDigits('[phone number]'), null);
+  assert.equal(emailAddress(' a.b+c@example.com '), 'a.b+c@example.com');
+  assert.equal(emailAddress('a@example.com?bcc=x@y.com'), null);
+});
+
+test('spots placeholders at any depth', () => {
+  assert.ok(isPlaceholder('[Artist Name]'));
+  assert.ok(!isPlaceholder('Live at the club [2026]'));
+  assert.ok(hasPlaceholder({ a: ['ok', '[todo]'] }));
+  assert.ok(!hasPlaceholder({ a: ['ok'], b: null }));
+  assert.deepEqual(textList([' a ', '', null, 'b']), ['a', 'b']);
+});
+
+test('dates do not shift by time zone', () => {
+  assert.equal(readableDate('2027-06-12'), 'Saturday, June 12, 2027');
+});
+
+test('email draft survives special characters and line breaks', () => {
+  const booking = {
+    name: 'Zoë & Søn #1', date: '2027-06-12', location: '5% Club? "A+B"',
+    eventType: 'Wedding', message: 'Line one\nLine two & more = 100%\n\n🎷',
+  };
+  const query = mailtoLink('book+sax@example.com', booking).split('?').slice(1).join('?');
+  const parts = Object.fromEntries(query.split('&').map((p) => p.split('=').map(decodeURIComponent)));
+  assert.equal(parts.subject, 'Booking inquiry: Wedding, Saturday, June 12, 2027');
+  assert.equal(parts.body, bookingBody(booking).replace(/\n/g, '\r\n'));
+  assert.ok(!query.includes('+'), 'a raw plus sign can turn into a space');
+});

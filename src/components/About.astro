@@ -1,0 +1,25 @@
+---
+import Heading from './Heading.astro';
+interface Props { bio: string; styles: string[]; eventTypes: string[]; area: string }
+const { bio, styles, eventTypes, area } = Astro.props;
+const paragraphs = bio.split(/\n\s*\n/).filter(Boolean);
+---
+<section class="wrap" aria-labelledby="about">
+  <Heading id="about" title="About" note="G" />
+  <div class="cols">
+    <div class="bio">{paragraphs.map((p) => <p>{p}</p>)}</div>
+    <dl>
+      {styles.length > 0 && <div><dt>Plays</dt>{styles.map((s) => <dd>{s}</dd>)}</div>}
+      {eventTypes.length > 0 && <div><dt>Available for</dt>{eventTypes.map((s) => <dd>{s}</dd>)}</div>}
+      {area && <div><dt>Based in</dt><dd>{area}</dd></div>}
+    </dl>
+  </div>
+</section>
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .bio { font: 400 clamp(1.35rem, 2.4vw, 1.9rem)/1.4 var(--display); }
+  .bio p + p { margin-top: 1em; }
+  dl { display: grid; gap: 1.75rem; align-content: start; }
+  dt { font-weight: 600; color: var(--brass); margin-bottom: .3rem; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

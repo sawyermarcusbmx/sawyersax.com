@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  name: string; instrument: string; pitch: string;
+  photo: ImageMetadata | null; photoAlt: string; hasVideos: boolean;
+}
+const { name, instrument, pitch, photo, photoAlt, hasVideos } = Astro.props;
+// Lets the name shrink just enough that its longest word stays whole.
+const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
+// The six main keys, following the slight curve of the horn.
+const keys = [[118, 70], [108, 158], [104, 246], [108, 376], [118, 464], [134, 552]];
+// Where the rod sits at a given height (same curve as the path below).
+const rodX = (y: number) => { const t = (y - 14) / 602; return (1 - t) ** 2 * 184 + 2 * t * (1 - t) * 158 + t ** 2 * 196; };
+---
+<section class="hero" aria-labelledby="name">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div class="words">
+      <h1 id="name" style={`--longest: ${longest}`}>{name}</h1>
+      {instrument && <p class="instrument">{instrument}</p>}
+      {pitch && <p class="pitch">{pitch}</p>}
+      <div class="actions">
+        <a class="button" href="#book">Book a gig</a>
+        {hasVideos && <a class="button quiet" href="#watch">Watch</a>}
+      </div>
+    </div>
+    <div class="stage">
+      {photo ? (
+        <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(max-width: 800px) 90vw, 480px" loading="eager" fetchpriority="high" class="photo" />
+      ) : (
+        <svg class="keys" viewBox="0 0 240 630" aria-hidden="true">
+          <defs>
+            <radialGradient id="pearl" cx=".36" cy=".28" r=".85">
+              <stop offset="0" stop-color="#fffaf0" /><stop offset=".45" stop-color="#d9cfcb" />
+              <stop offset=".75" stop-color="#8f8290" /><stop offset="1" stop-color="#4a3c4c" />
+            </radialGradient>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe3a1" /><stop offset=".45" stop-color="#c98b2e" /><stop offset="1" stop-color="#4b2c0c" />
+            </linearGradient>
+            <linearGradient id="rod" x1="0" x2="1">
+              <stop offset="0" stop-color="#5a3812" /><stop offset=".4" stop-color="#f0c066" /><stop offset="1" stop-color="#3a220a" />
+            </linearGradient>
+          </defs>
+          <path d="M186 14 Q160 315 198 616" fill="none" stroke="#3a220a" stroke-width="13" stroke-linecap="round" />
+          <path d="M184 14 Q158 315 196 616" fill="none" stroke="#d29a40" stroke-width="7" stroke-linecap="round" />
+          <path d="M182.5 14 Q156.5 315 194.5 616" fill="none" stroke="#ffe3a1" stroke-width="1.5" stroke-linecap="round" />
+          {keys.map(([x, y]) => (
+            <g>
+              <rect x={x} y={y! - 5} width={rodX(y!) - x!} height="10" rx="5" fill="#a86f22" />
+              <ellipse cx={x! + 5} cy={y! + 9} rx="37" ry="36" fill="#000" opacity=".45" />
+              <circle cx={x} cy={y} r="36" fill="url(#ring)" />
+              <circle cx={x} cy={y} r="27.5" fill="#2a1808" />
+              <circle cx={x} cy={y} r="26" fill="url(#pearl)" />
+            </g>
+          ))}
+        </svg>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; min-height: min(100svh, 56rem); display: grid; align-items: center; padding-block: 4rem 5rem; }
+  .beam {
+    position: absolute; inset: -10% 0 0; pointer-events: none;
+    background:
+      radial-gradient(34rem 7rem at 80% 96%, rgb(240 184 92 / .34), transparent 72%),
+      radial-gradient(48rem 40rem at 0% 105%, rgb(128 30 52 / .5), transparent 70%);
+    animation: lights-up 1.6s ease-out both;
+  }
+  .beam::before {
+    content: ''; position: absolute; left: 80%; top: -4%; width: 46rem; height: 104%; translate: -50% 0;
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+    background: linear-gradient(rgb(255 218 150 / .42), rgb(255 206 128 / .13) 60%, rgb(255 206 128 / .06));
+    -webkit-mask: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+  }
+  @keyframes lights-up { from { opacity: 0; } 40% { opacity: .35; } 48% { opacity: .15; } to { opacity: 1; } }
+  .grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+  .words { container-type: inline-size; }
+  h1 { font-size: min(clamp(3.2rem, 9.5vw, 8rem), 100cqi / (var(--longest) * .56)); line-height: .98; overflow-wrap: anywhere; }
+  .instrument { font: italic 500 clamp(1.5rem, 3vw, 2.4rem)/1.1 var(--display); color: var(--brass); margin-top: 1rem; }
+  .pitch { max-width: 34ch; margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.25rem; }
+  .stage { display: grid; place-items: center; }
+  .keys { height: min(74svh, 40rem); max-width: 100%; }
+  .stage :global(.photo) { width: 100%; height: min(74svh, 40rem); object-fit: cover; border-radius: 4px; }
+  @media (max-width: 800px) {
+    .hero { min-height: 0; padding-block: 5rem 4rem; }
+    .grid:has(.photo) { grid-template-columns: 1fr; }
+    .grid:has(.keys) { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 1rem; }
+    .beam::before { width: 26rem; left: 84%; }
+    .stage :global(.photo) { height: auto; aspect-ratio: 4 / 5; }
+    h1 { font-size: min(clamp(2.9rem, 14vw, 5.5rem), 100cqi / (var(--longest) * .56)); }
+  }
+</style>

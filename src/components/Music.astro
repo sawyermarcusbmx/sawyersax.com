@@ -1,0 +1,60 @@
+---
+import Heading from './Heading.astro';
+import { parseMedia } from '../lib/media';
+import type { Video } from './Videos.astro';
+interface Props { tracks: Video[] }
+const tracks = Astro.props.tracks.map((t) => ({ ...t, media: parseMedia(t.url) }));
+---
+<section class="wrap" aria-labelledby="listen">
+  <Heading id="listen" title="Listen" note="A" />
+  <div class="tracks">
+    {tracks.map(({ title, note, media }) => media ? (
+      <details data-embed={media.embed} data-height={media.height} data-title={title}>
+        <summary>
+          <span class="title">{title}</span>
+          {note && <span class="note">{note}</span>}
+          <span class="service">{media.service}</span>
+        </summary>
+        <div class="player"></div>
+        <a class="out" href={media.url} target="_blank" rel="noopener">Open in {media.service}</a>
+      </details>
+    ) : (
+      <div class="row"><span class="title">{title}</span>{note && <span class="note">{note}</span>}<span class="service">Link needed</span></div>
+    ))}
+  </div>
+</section>
+<script>
+  for (const row of document.querySelectorAll<HTMLDetailsElement>('details[data-embed]')) {
+    row.addEventListener('toggle', () => {
+      const holder = row.querySelector('.player')!;
+      // Closing the row removes the player, which also stops the sound.
+      if (!row.open) return holder.replaceChildren();
+      const player = document.createElement('iframe');
+      player.src = row.dataset.embed!;
+      player.title = row.dataset.title ?? 'Music player';
+      player.allow = 'autoplay; encrypted-media; clipboard-write; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      if (row.dataset.height) player.style.height = `${row.dataset.height}px`;
+      else player.style.aspectRatio = '16 / 9';
+      holder.replaceChildren(player);
+    });
+  }
+</script>
+<style>
+  .tracks { border-top: 1px solid var(--line); }
+  details, .row { border-bottom: 1px solid var(--line); }
+  summary, .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: .25rem 1.5rem; align-items: baseline; padding: 1.25rem 0; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .title, details[open] .title { color: var(--brass); }
+  .title { font: 500 clamp(1.3rem, 2.5vw, 1.75rem)/1.2 var(--display); }
+  .note { color: var(--soft); }
+  .service { grid-column: 3; color: var(--soft); }
+  .player :global(iframe) { display: block; width: 100%; border: 0; border-radius: 4px; }
+  .out { display: inline-block; padding: 1rem 0 1.5rem; }
+  @media (max-width: 640px) {
+    summary, .row { grid-template-columns: minmax(0, 1fr) auto; }
+    .note { grid-row: 2; grid-column: 1 / -1; }
+    .service { grid-column: 2; }
+  }
+</style>

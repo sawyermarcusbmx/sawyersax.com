@@ -1,0 +1,23 @@
+---
+import Heading from './Heading.astro';
+interface Props { quotes: { quote: string; from: string }[]; gigs: string[] }
+const { quotes, gigs } = Astro.props;
+---
+<section class="wrap" aria-labelledby="heard">
+  <Heading id="heard" title="Heard at" note="F" />
+  {gigs.length > 0 && <ul class="gigs">{gigs.map((g) => <li>{g}</li>)}</ul>}
+  {quotes.length > 0 && (
+    <div class="quotes">
+      {quotes.map(({ quote, from }) => (
+        <figure><blockquote>“{quote}”</blockquote>{from && <figcaption>{from}</figcaption>}</figure>
+      ))}
+    </div>
+  )}
+</section>
+<style>
+  .gigs { display: flex; flex-wrap: wrap; gap: .4rem 2.25rem; font: 500 clamp(1.3rem, 2.5vw, 1.8rem)/1.4 var(--display); }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem; }
+  .gigs + .quotes { margin-top: 3rem; }
+  blockquote { font: italic 400 1.35rem/1.4 var(--display); }
+  figcaption { margin-top: .8rem; color: var(--soft); }
+</style>
