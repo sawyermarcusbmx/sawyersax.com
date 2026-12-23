@@ -1,6 +1,10 @@
 node_modules/
-dist/
-.astro/
+/.next/
+/out/
+# made from content/photos by scripts/photos.mjs
+/public/photos/
+next-env.d.ts
+*.tsbuildinfo
 .DS_Store
 .env*
 .claude/settings.local.json

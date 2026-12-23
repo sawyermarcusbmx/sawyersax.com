@@ -1,0 +1,29 @@
+{
+  "name": "Marcus Sawyer",
+  "instrument": "Saxophone",
+  "pitch": "Smooth enough for dinner. Loud enough for the party.",
+  "searchDescription": "Live jazz, blues and hip-hop sax for restaurants, private parties and small venues across Tampa Bay.",
+  "logo": "[Logo file name]",
+  "photo": "marcus.png",
+  "photoAlt": "Marcus Sawyer holding a saxophone in a spotlight, seen from behind",
+  "spotlight": { "x": 50, "y": 97 },
+  "sharePhoto": "marcus-sunset.jpg",
+  "instruments": [
+    { "name": "Alto Sax", "detail": "Selmer Mark VII", "photos": ["alto-sax.png", "alto-sax-closeup.png"] },
+    { "name": "Tenor Sax", "detail": "King", "photos": ["[Photo file name]"] },
+    { "name": "Soprano Sax", "detail": "Yamaha YSS-475 II", "photos": ["soprano-sax.png", "soprano-sax-closeup.png"] }
+  ],
+  "styles": [
+    "Jazz",
+    "Hip-hop",
+    "Blues"
+  ],
+  "eventTypes": [
+    "Small venues",
+    "Private parties",
+    "Restaurants"
+  ],
+  "area": "Trinity, FL, traveling throughout the Tampa Bay Area",
+  "email": "[booking email]",
+  "phone": "[phone number]"
+}

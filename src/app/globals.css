@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Colors come from src/lib/themes.ts, through the --t-* variables. */
+@theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+  --color-page: var(--t-page);
+  --color-band: var(--t-band);
+  --color-card: var(--t-card);
+  --color-line: var(--t-line);
+  --color-heading: var(--t-heading);
+  --color-body: var(--t-body);
+  --color-accent: var(--t-accent);
+  --color-accent-hover: var(--t-accent-hover);
+}
+
+@layer base {
+  html { @apply bg-page text-heading; scroll-behavior: smooth; scroll-padding-top: 8.5rem; }
+  html:has(dialog[open]) { overflow: hidden; }
+  h1, h2, h3 { @apply font-display font-medium; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--t-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded border border-accent bg-accent px-6 py-2.5 font-semibold text-page transition-colors hover:border-accent-hover hover:bg-accent-hover focus-visible:outline-heading;
+}
+@utility btn-quiet {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded border border-accent px-6 py-2.5 font-semibold text-accent transition-colors hover:bg-accent hover:text-page focus-visible:outline-heading;
+}
+@utility field {
+  @apply mt-1.5 block min-h-12 w-full min-w-0 rounded border border-body/60 bg-page px-3.5 py-2.5 text-base font-normal text-heading placeholder:text-body;
+  color-scheme: dark;
+}
+
+/* Every other section sits on the band color, whichever sections are showing. */
+main > section:nth-child(even) {
+  --t-line: color-mix(in srgb, var(--t-accent) 30%, var(--t-band));
+  background: var(--t-band);
+}
+/* The closing section is solid accent, and so is Watch in the midnight theme. Text placed on it swaps to the page color. */
+main > section:last-child,
+[data-theme="midnight"] main > section[aria-labelledby="watch"] { --ink: var(--t-page); --fill: var(--t-accent); background: var(--fill); }
+.on-accent,
+[data-theme="midnight"] section[aria-labelledby="watch"] > .wrap {
+  --t-line: var(--ink);
+  --t-page: var(--fill); --t-accent: var(--ink); --t-accent-hover: var(--ink); --t-heading: var(--ink); --t-body: var(--ink);
+  color: var(--ink);
+}
+
+/* Warm light behind each instrument. */
+.glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--t-accent) 30%, transparent), color-mix(in srgb, var(--t-accent) 9%, transparent) 60%, transparent); }
+
+/* The stage light over the hero photo (Spotlight.tsx) flickers on. */
+.lights-up { animation: lights-up 1.6s ease-out both; }
+@keyframes lights-up { from { opacity: 0; } 40% { opacity: .35; } 48% { opacity: .15; } to { opacity: 1; } }

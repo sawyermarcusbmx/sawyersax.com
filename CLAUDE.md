@@ -2,38 +2,39 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-One-page booking site for a saxophonist. Static Astro site, published to GitHub Pages; its main job is getting gigs. A non-developer edits the content through Pages CMS.
+One-page booking site for a saxophonist; its main job is getting gigs. Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind v4, exported as static files to GitHub Pages. No backend. The owner edits content files by hand and pushes. `README.md` has the content recipes.
+
+Next 16 has breaking changes. Read the relevant guide in `node_modules/next/dist/docs/` before writing Next-specific code.
 
 ## Commands
 
-Needs Node 22.23.4 or newer (tests rely on Node running TypeScript directly).
-
-- `npm run dev`: dev server at http://localhost:4321
-- `npm run build`: static build into `dist/`
-- `npm run check`: Astro and TypeScript checks (there is no linter)
-- `npm test`: all tests, using Node's built-in runner
+- `npm run dev`: http://localhost:3000
+- `npm run build`: type-checks and writes `out/`; `npm start` does not work with a static export
+- `npm run lint`: ESLint
+- `npm test`: all tests, on Node's built-in runner (Node 22.23.4 or newer runs the TypeScript directly)
 - `node --test --test-name-pattern='time zone' tests/lib.test.ts`: a single test by name
+- `npm run photos`: rebuilds `public/photos/`; runs by itself before dev and build
 - `npm run placeholders`: lists unfilled content; exits 1 if any remains
-- `BASE_PATH=/sawyersax.com npm run build`: build as served from the temporary github.io address
+- `BASE_PATH=/sawyersax.com npm run build`: build as served from a github.io sub-address
 
 ## Architecture
 
-**Content flow:** `src/data/*.json` → `src/pages/index.astro` → one component per section. `index.astro` is the only file that reads the data. It treats the JSON as untrusted, cleans it with `src/lib/`, drops unusable entries, hides empty sections (except About and Booking), and passes plain props down. A bad edit in the CMS should never break the build.
+**Content flow:** `content/` → `src/lib/load.ts` → `src/app/page.tsx` → one component per section. `load.ts` is the only file that reads `content/`. It uses `node:fs` at build time, so client components may import only its types. It cleans the data, skips links that cannot be used, and fails the build for a missing photo or unknown theme.
 
-**Three places share the content shape.** When adding or renaming a field, change the JSON file, its form in `.pages.yml`, and the reading code in `index.astro` together.
+**Placeholders:** a string wholly wrapped in `[square brackets]` is unfilled content. It stays visible, and any one of them adds `noindex`. For `photo`, `logo` and each instrument's `photos`, brackets show a placeholder frame and an empty string removes the slot. The rule exists in both `src/lib/content.ts` and `scripts/placeholders.mjs`; keep them in step. Never replace placeholders with invented facts about the artist.
 
-**Placeholders:** a string wholly wrapped in `[square brackets]` is unfilled content. It stays visible on the page, and any one of them adds `noindex`. The rule exists in both `src/lib/content.ts` and `scripts/placeholders.mjs`; keep them in step. Never replace placeholders with invented facts about the artist.
+**Themes:** `src/lib/themes.ts` is the single source. The layout prints it as `--t-*` variables per `data-theme`, and `globals.css` maps those to Tailwind colors (`page`, `band`, `card`, `line`, `heading`, `body`, `accent`). Use those utilities, never fixed colors. `globals.css` paints alternate sections with `band` and the last one (booking) with `accent` (also Watch in `midnight`), by position in `<main>`, so sections must stay direct children. Adding a theme there adds it to the selector. The saved choice is applied by an inline script in `<head>` to avoid a flash. `showThemePicker: false` drops both the selector and that script. Keep palettes free of purple and wine tones; the owner asked for those to go.
 
-**Photos** go in `src/assets/uploads/`, not `public/`, so Astro can resize them. The CMS stores `/uploads/<file>`, and `src/lib/photo.ts` matches on file name only. HEIC is not supported.
+**Photos:** `scripts/photos.mjs` resizes `content/photos/` into the gitignored `public/photos/` with a `manifest.json` that `load.ts` reads. There is no image optimizer in a static export, so components use plain `<img>`.
 
-**Base path:** the site must work at both a sub-path (github.io) and the domain root. The deploy workflow sets `SITE_URL` and `BASE_PATH` from the GitHub Pages settings. Prefix links to `public/` files with `import.meta.env.BASE_URL`, as `Base.astro` does.
+**Base path:** the site must work at the domain root and on a sub-path. Wrap `public/` files in `asset()` or `absolute()` from `src/lib/site.ts`.
 
-**Media:** `src/lib/media.ts` turns YouTube, Spotify and Apple Music links into embed details. Players are created only on click, so no third-party player loads with the page (YouTube thumbnails do).
+**Media:** `src/lib/media.ts` turns YouTube, Spotify and Apple Music links into embed details. Players load only on click.
 
-**Booking form:** there is no backend. `src/lib/booking.ts` builds a `mailto:` link, with "Copy message" as the fallback for visitors without an email app. This was a deliberate choice over a form service.
+**Booking form:** `src/lib/booking.ts` builds a `mailto:` link, with "Copy message" as the fallback. This was a deliberate choice over a form service.
 
-**Imports in `src/lib/`** that tests reach must use explicit `.ts` extensions, because Node runs them without a bundler. `photo.ts` uses `import.meta.glob`, so it only works inside Astro.
+**Imports between files in `src/lib/`** that tests reach need explicit `.ts` extensions, because Node runs them without a bundler.
 
 ## Publishing
 
-Every push to `main` runs tests, builds and publishes, including saves made in Pages CMS, so pull before starting work. Pages must be enabled by the repository owner with Source set to GitHub Actions; the custom domain is set there too, so a `CNAME` file is not needed. First-time setup and DNS records are in `README.md`.
+Every push to `main` tests, lints, builds and publishes to the live domain. Work on a branch for anything unfinished.

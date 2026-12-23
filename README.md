@@ -1,37 +1,49 @@
 # sawyersax.com
 
-A one-page booking site for a saxophonist. Built with Astro, hosted on GitHub Pages.
+A one-page booking site for a saxophonist. Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as plain HTML/CSS/JS and hosted on GitHub Pages.
 
-## Change the content
-
-Sign in at [app.pagescms.org](https://app.pagescms.org) with the invited email address, edit, and save. The site republishes itself after each save.
-
-The same content is in `src/data/*.json`, and photos are in `src/assets/uploads/`. Links that cannot be used are skipped. Text in `[square brackets]` is a placeholder; while any remain, the page asks search engines not to list it.
-
-## Run it on a computer
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run build          # static site written to ./out
+npm run lint
+npm test
+npm run placeholders   # lists content still to be filled in
+```
 
 Needs Node 22.23.4 or newer.
 
-- `npm install`, then `npm run dev`: preview at http://localhost:4321
-- `npm test` and `npm run check`: tests and type checks
-- `npm run placeholders`: lists content still to be filled in
+## Change the content
 
-## First-time setup
+Edit the files, then push to `main`. The site republishes itself.
 
-These need the account that owns the repository.
+| What | Where |
+|---|---|
+| Name, pitch, instruments, styles, event types, area, booking email and phone, photo and logo names | `content/profile.json` |
+| Bio (Markdown) | `content/about.md` |
+| Videos; the first one is the large one | `content/videos.json` |
+| Music (YouTube, Spotify or Apple Music links) | `content/music.json` |
+| Social links | `content/links.json` |
+| Quotes and past gigs; hidden while empty | `content/quotes.json` |
+| Color scheme, and whether visitors see the selector | `content/site.json` |
+| Photos and logo files | `content/photos/` |
 
-1. **Settings > Pages**: set Source to **GitHub Actions**.
-2. Push to `main`, or run **Publish site** from the Actions tab.
-3. Sign in to Pages CMS with GitHub, install its app on this repository only, and invite the editor under **Collaborators**.
-4. Once `npm run placeholders` is clean, enter `sawyersax.com` under **Settings > Pages > Custom domain**.
-5. At the domain registrar, add these records:
+- Text in `[square brackets]` is a placeholder. While any remain, the page asks search engines not to list it.
+- Videos and links that cannot be used are skipped; the build prints a warning for videos and music.
+- **Photo and logo:** put the file in `content/photos/` and its name in `content/profile.json`, such as `"photo": "stage.jpg"`. JPG, PNG, WebP and SVG work; convert iPhone HEIC photos first. Smaller copies are made automatically. While `npm run dev` is running, run `npm run photos` after adding a file. Leave a name empty (`""`) to do without it. Each instrument has a `photos` list, such as `["alto-sax.png", "alto-sax-closeup.png"]`: the first shows on the page and all of them open in its gallery. PNGs with a transparent background look best there.
+- **Spotlight on the main photo:** `spotlight` in `content/profile.json` says where the performer's feet are, in percent from the photo's left (`x`) and top (`y`). Change it when you change the photo. The light shines behind the photo, so use a PNG cut-out with a transparent background, 4:5 in shape.
+- **Search description:** `searchDescription` in `content/profile.json` is what search engines and link previews can show. Leave it empty to use the pitch.
+- **Link previews:** `sharePhoto` is the picture shown when someone shares the site. Leave it empty to use the main photo.
+- **Colors:** set `theme` in `content/site.json` to `brass`, `copper` or `midnight`. Set `showThemePicker` to `false` to remove the selector and give everyone that theme. The colors themselves are in `src/lib/themes.ts`.
 
-   | Type | Name | Value |
-   | --- | --- | --- |
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | CNAME | www | sawyermarcusbmx.github.io |
+## Hosting
 
-6. When GitHub finishes its DNS check, turn on **Enforce HTTPS**, then run **Publish site** once more so the page uses its new address.
+The repository owner sets **Settings > Pages > Source** to **GitHub Actions** and the custom domain on the same screen. DNS records at the domain registrar:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | sawyermarcusbmx.github.io |
