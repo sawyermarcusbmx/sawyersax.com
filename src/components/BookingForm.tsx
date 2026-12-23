@@ -19,6 +19,7 @@ export function BookingForm({ email, eventTypes }: { email: string | null; event
   const form = useRef<HTMLFormElement>(null);
   const date = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState("");
+  const [hasDate, setHasDate] = useState(false);
 
   // Set in the browser: the page is built once, so "today" is only known here.
   useEffect(() => {
@@ -47,7 +48,7 @@ export function BookingForm({ email, eventTypes }: { email: string | null; event
   return (
     <form ref={form} onSubmit={submit} className="grid content-start gap-5 font-semibold sm:grid-cols-2">
       <label className="sm:col-span-2">Your name<input className="field" name="name" autoComplete="name" required maxLength={100} onInput={rejectBlank} /></label>
-      <label>Event date<input ref={date} className="field" name="date" type="date" required /></label>
+      <label>Event date<input ref={date} className="field" name="date" type="date" required data-empty={hasDate ? undefined : ""} onChange={(event) => setHasDate(!!event.target.value)} /></label>
       <label>Event type
         <select className="field" name="eventType" required defaultValue="">
           <option value="">Choose one</option>

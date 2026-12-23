@@ -37,6 +37,14 @@
   color-scheme: dark;
 }
 
+/* iPhone Safari sizes its own date box past the edge of the form, and shows nothing while it is empty. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"].field { appearance: none; display: flex; align-items: center; height: 3rem; }
+  input[type="date"]::-webkit-date-and-time-value { margin: 0; text-align: left; }
+  input[type="date"][data-empty]::before { content: "Choose a date"; flex: none; white-space: nowrap; color: var(--t-body); }
+  select.field { height: 3rem; }
+}
+
 /* Every other section sits on the band color, whichever sections are showing. */
 main > section:nth-child(even) {
   --t-line: color-mix(in srgb, var(--t-accent) 30%, var(--t-band));
