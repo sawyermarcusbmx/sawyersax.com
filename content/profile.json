@@ -3,7 +3,7 @@
   "instrument": "Saxophone",
   "pitch": "Smooth enough for dinner. Loud enough for the party.",
   "searchDescription": "Live jazz, blues and hip-hop sax for restaurants, private parties and small venues across Tampa Bay.",
-  "logo": "[Logo file name]",
+  "logo": "logo.svg",
   "photo": "marcus.png",
   "photoAlt": "Marcus Sawyer holding a saxophone in a spotlight, seen from behind",
   "spotlight": { "x": 50, "y": 97 },

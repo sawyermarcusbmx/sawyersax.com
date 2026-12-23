@@ -27,7 +27,7 @@ Put the files in `content/photos/` and their names in `content/profile.json`.
 - [x] Alto and soprano photos
 - [ ] Tenor photo, then its file name in the tenor's `photos` list
 - [x] Hero photo, portrait shape, plus a short description in `photoAlt`
-- [ ] Logo, or set `logo` to `""` to show just the name
+- [x] Logo, or set `logo` to `""` to show just the name
 
 ## Decisions
 

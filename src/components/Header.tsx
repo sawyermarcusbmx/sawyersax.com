@@ -44,11 +44,10 @@ export function Header({ name, logo, nav, showThemePicker, defaultTheme }: Props
           {logo === "placeholder" && (
             <span className="grid size-11 shrink-0 sm:w-16 place-items-center rounded border border-dashed border-body text-sm text-body">Logo</span>
           )}
-          {logo && logo !== "placeholder" ? (
-            <img src={asset(logo.sources[0]?.src ?? logo.src)} alt={name} className="h-11 w-auto max-w-48 object-contain" />
-          ) : (
-            <span className="truncate font-display text-lg font-medium sm:text-xl">{name}</span>
+          {logo && logo !== "placeholder" && (
+            <img src={asset(logo.sources[0]?.src ?? logo.src)} alt="" className="h-12 w-auto shrink-0 object-contain" />
           )}
+          <span className="truncate font-display text-lg font-medium sm:text-xl">{name}</span>
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
