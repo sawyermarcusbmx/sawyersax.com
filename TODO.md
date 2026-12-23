@@ -11,11 +11,11 @@ What's left before the site is finished. `npm run placeholders` lists every `[pl
 - [x] Styles played
 - [x] Event types (these also fill the booking form's menu)
 - [x] Home base and travel range
-- [ ] Booking email (public, so use a dedicated address)
+- [x] Booking email (public, so use a dedicated address)
 - [ ] Booking phone (public)
 
 Other files
-- [ ] Bio: `content/about.md`
+- [x] Bio: `content/about.md`
 - [ ] Videos, best one first: `content/videos.json`
 - [ ] Music links: `content/music.json`
 - [ ] Instagram, TikTok and YouTube links: `content/links.json`

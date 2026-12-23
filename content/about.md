@@ -1,1 +1,1 @@
-[Short bio: two or three sentences on background, training and what a night with this player sounds like.]
+Marcus Sawyer is a saxophonist based in Trinity, Florida, playing jazz, blues and hip-hop on alto, tenor and soprano. He plays restaurants, private parties and small venues throughout the Tampa Bay Area.

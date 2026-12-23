@@ -6,6 +6,7 @@ import { Links } from "@/components/Links";
 import { Music } from "@/components/Music";
 import { Praise } from "@/components/Praise";
 import { Videos } from "@/components/Videos";
+import { Year } from "@/components/Year";
 import { emailAddress, phoneDigits } from "@/lib/content";
 import { loadContent, loadSite } from "@/lib/load";
 import { absolute } from "@/lib/site";
@@ -49,7 +50,7 @@ export default function Home() {
         {c.links.length > 0 && <Links links={c.links} />}
         <Booking emailText={c.email} email={emailAddress(c.email)} phoneText={c.phone} phone={phoneDigits(c.phone)} eventTypes={c.eventTypes} />
       </main>
-      <footer className="wrap py-8 text-body">{c.name}</footer>
+      <footer className="wrap py-8 text-center text-body">Copyright © <Year built={new Date().getFullYear()} /> {c.name}</footer>
     </>
   );
 }
