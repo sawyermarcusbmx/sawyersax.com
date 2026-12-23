@@ -24,7 +24,7 @@ export function isBackgroundId(value: unknown): value is BackgroundId {
 /** Browsers download only the picture whose rule applies, so unused ones cost nothing. */
 export function backgroundCss(ids: readonly BackgroundId[]): string {
   const rule = (id: BackgroundId, shape: string) =>
-    `[data-theme="midnight"][data-background="${id}"] .hero{background-image:url("${asset(`/hero/${id}-${shape}.webp`)}")}`;
+    `[data-theme="midnight"][data-background="${id}"] .hero-picture{background-image:url("${asset(`/hero/${id}-${shape}.webp`)}")}`;
   const used = ids.filter((id) => id !== "none");
   if (!used.length) return "";
   return `${used.map((id) => rule(id, "tall")).join("")}@media (min-width:64rem){${used.map((id) => rule(id, "wide")).join("")}}`;

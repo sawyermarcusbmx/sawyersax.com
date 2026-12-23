@@ -5,7 +5,7 @@ import { Track } from "./Track";
 export function Music({ tracks }: { tracks: Playable[] }) {
   return (
     <Section id="listen" title="Listen" note="A">
-      <div className="border-t border-line">{tracks.map((track, i) => <Track key={i} {...track} />)}</div>
+      <div data-reveal className="border-t border-line">{tracks.map((track, i) => <Track key={i} {...track} />)}</div>
     </Section>
   );
 }

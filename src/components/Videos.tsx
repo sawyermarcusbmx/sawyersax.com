@@ -7,7 +7,7 @@ export function Videos({ videos }: { videos: Playable[] }) {
     <Section id="watch" title="Watch" note="B">
       <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
         {videos.map(({ title, note, media }, i) => (
-          <li key={i} className="group first:sm:col-span-2">
+          <li key={i} data-reveal className="group first:sm:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded bg-page">
               {media ? (
                 <VideoPlayer title={title} media={media} large={i === 0} />

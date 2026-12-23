@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Links } from "@/components/Links";
 import { Music } from "@/components/Music";
 import { Praise } from "@/components/Praise";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Videos } from "@/components/Videos";
 import { Year } from "@/components/Year";
 import { emailAddress, phoneDigits } from "@/lib/content";
@@ -52,6 +53,7 @@ export default function Home() {
         <Booking emailText={c.email} email={emailAddress(c.email)} phoneText={c.phone} phone={phoneDigits(c.phone)} eventTypes={c.eventTypes} />
       </main>
       <footer className="wrap py-8 text-center text-body">© <Year built={new Date().getFullYear()} /> {c.name}</footer>
+      <ScrollReveal />
       {site.showBackgroundPicker && <BackgroundPicker defaultBackground={site.heroBackground} />}
     </>
   );

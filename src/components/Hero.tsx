@@ -17,7 +17,8 @@ export function Hero({ name, instrument, pitch, photo, photoAlt, spotlight, hasV
   // Lets the name shrink just enough that its longest word stays whole.
   const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
   return (
-    <section aria-labelledby="name" className="hero overflow-hidden">
+    <section aria-labelledby="name" className="hero relative isolate overflow-hidden">
+      <div aria-hidden className="hero-picture absolute inset-0 -z-10" />
       <div className={`wrap grid items-center gap-10 pb-16 pt-12 lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:gap-16 lg:py-14 ${photo ? "lg:grid-cols-[1.35fr_1fr]" : ""}`}>
         <div className="@container relative z-10 min-w-0">
           <h1 id="name" className="leading-[.98] wrap-anywhere" style={{ fontSize: `min(clamp(3rem, 9.5vw, 7.5rem), 100cqi / ${(longest * 0.56).toFixed(2)})` }}>

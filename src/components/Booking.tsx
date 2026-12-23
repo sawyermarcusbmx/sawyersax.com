@@ -32,7 +32,7 @@ export function Booking({ emailText, email, phoneText, phone, eventTypes }: Prop
             </p>
           )}
         </div>
-        <div className="rounded bg-page p-5 sm:p-9">
+        <div data-reveal="right" className="rounded bg-page p-5 sm:p-9">
           <BookingForm email={email} eventTypes={eventTypes} />
         </div>
       </div>

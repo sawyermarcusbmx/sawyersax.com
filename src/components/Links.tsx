@@ -7,7 +7,7 @@ export function Links({ links }: { links: { label: string; href: string | null }
     <Section id="follow" title="Follow" note="E">
       <ul className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
         {links.map(({ label, href }, i) => (
-          <li key={i}>
+          <li key={i} data-reveal>
             {href ? (
               <a href={href} target="_blank" rel="noopener me" className={`${tile} text-accent transition-colors hover:border-accent hover:bg-accent hover:text-page`}>{label}</a>
             ) : (

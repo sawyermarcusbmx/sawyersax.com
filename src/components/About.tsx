@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Markdown from "react-markdown";
 import type { Photo, PhotoSlot } from "@/lib/load";
 import { PhotoGallery } from "./PhotoGallery";
@@ -21,10 +22,10 @@ export function About({ bio, instruments, styles, eventTypes, area }: Props) {
   return (
     <Section id="about" title="About" note="G">
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-20">
-        <div className="space-y-5 font-display text-[clamp(1.35rem,2.4vw,1.9rem)] leading-[1.4] [&_a]:text-accent [&_a]:underline [&_li]:ml-6 [&_ul]:list-disc">
+        <div data-reveal className="space-y-5 font-display text-[clamp(1.35rem,2.4vw,1.9rem)] leading-[1.4] [&_a]:text-accent [&_a]:underline [&_li]:ml-6 [&_ul]:list-disc">
           <Markdown>{bio}</Markdown>
         </div>
-        <dl className="grid content-start gap-7">
+        <dl data-reveal className="grid content-start gap-7">
           {facts.map(({ term, items }) => (
             <div key={term}>
               <dt className="mb-1 font-semibold text-accent">{term}</dt>
@@ -40,9 +41,9 @@ export function About({ bio, instruments, styles, eventTypes, area }: Props) {
             {instruments.map(({ name, detail, photos }, i) => {
               const real = photos.filter((p): p is Photo => !!p && p !== "placeholder");
               return (
-              <li key={i} className="border-b border-line py-5">
+              <li key={i} data-reveal className="border-b border-line py-5">
                 {hasPhotos && (
-                  <div className={`glow mb-6 mt-2 h-96 items-center justify-center sm:h-112 ${photos.length ? "flex" : "hidden sm:flex"}`}>
+                  <div data-reveal="light" className={`glow relative isolate mb-6 mt-2 h-96 items-center justify-center sm:h-112 ${photos.length ? "flex" : "hidden sm:flex"}`} style={{ "--turn": i } as CSSProperties}>
                     {real.length > 0 ? <PhotoGallery name={name} detail={detail} photos={real} /> : photos.length > 0 && (
                       <p className="grid h-full w-40 place-items-center border border-dashed border-line px-4 text-center">Photo goes here</p>
                     )}
