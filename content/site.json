@@ -1,4 +1,6 @@
 {
   "theme": "midnight",
-  "showThemePicker": false
+  "showThemePicker": false,
+  "heroBackground": "horn",
+  "showBackgroundPicker": false
 }

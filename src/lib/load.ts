@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { type BackgroundId, isBackgroundId } from "./backgrounds";
 import { hasPlaceholder, isPlaceholder, text, textList, webUrl } from "./content";
 import { parseMedia } from "./media";
 import { isThemeId, type ThemeId } from "./themes";
@@ -88,8 +89,15 @@ export function loadContent() {
   };
 }
 
-export function loadSite(): { theme: ThemeId; showThemePicker: boolean } {
+export function loadSite(): { theme: ThemeId; showThemePicker: boolean; heroBackground: BackgroundId; showBackgroundPicker: boolean } {
   const site = object(json("site"));
   if (!isThemeId(site.theme)) throw new Error(`content/site.json: unknown theme "${String(site.theme)}".`);
-  return { theme: site.theme, showThemePicker: site.showThemePicker === true };
+  const heroBackground = site.heroBackground || "none";
+  if (!isBackgroundId(heroBackground)) throw new Error(`content/site.json: unknown heroBackground "${String(heroBackground)}".`);
+  return {
+    theme: site.theme,
+    showThemePicker: site.showThemePicker === true,
+    heroBackground,
+    showBackgroundPicker: site.showBackgroundPicker === true,
+  };
 }

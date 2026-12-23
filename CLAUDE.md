@@ -25,6 +25,8 @@ Next 16 has breaking changes. Read the relevant guide in `node_modules/next/dist
 
 **Themes:** `src/lib/themes.ts` is the single source. The layout prints it as `--t-*` variables per `data-theme`, and `globals.css` maps those to Tailwind colors (`page`, `band`, `card`, `line`, `heading`, `body`, `accent`). Use those utilities, never fixed colors. `globals.css` paints alternate sections with `band` and the last one (booking) with `accent` (also Watch in `midnight`), by position in `<main>`, so sections must stay direct children. Adding a theme there adds it to the selector. The saved choice is applied by an inline script in `<head>` to avoid a flash. `showThemePicker: false` drops both the selector and that script. Keep palettes free of purple and wine tones; the owner asked for those to go.
 
+**Hero backgrounds:** `src/lib/backgrounds.ts` works like the themes: a `data-background` attribute, a saved choice applied by an inline script, and `showBackgroundPicker: false` to drop both the selector and the script. The rules apply only in `midnight`, whose colors are painted into `public/hero/`.
+
 **Photos:** `scripts/photos.mjs` resizes `content/photos/` into the gitignored `public/photos/` with a `manifest.json` that `load.ts` reads. There is no image optimizer in a static export, so components use plain `<img>`.
 
 **Base path:** the site must work at the domain root and on a sub-path. Wrap `public/` files in `asset()` or `absolute()` from `src/lib/site.ts`.

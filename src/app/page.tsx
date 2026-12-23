@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { BackgroundPicker } from "@/components/BackgroundPicker";
 import { Booking } from "@/components/Booking";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -51,6 +52,7 @@ export default function Home() {
         <Booking emailText={c.email} email={emailAddress(c.email)} phoneText={c.phone} phone={phoneDigits(c.phone)} eventTypes={c.eventTypes} />
       </main>
       <footer className="wrap py-8 text-center text-body">© <Year built={new Date().getFullYear()} /> {c.name}</footer>
+      {site.showBackgroundPicker && <BackgroundPicker defaultBackground={site.heroBackground} />}
     </>
   );
 }

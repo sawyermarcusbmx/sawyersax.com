@@ -36,6 +36,7 @@ Edit the files, then push to `main`. The site republishes itself.
 - **Search description:** `searchDescription` in `content/profile.json` is what search engines and link previews can show. Leave it empty to use the pitch.
 - **Link previews:** `sharePhoto` is the picture shown when someone shares the site. Leave it empty to use the main photo.
 - **Colors:** set `theme` in `content/site.json` to `brass`, `copper` or `midnight`. Set `showThemePicker` to `false` to remove the selector and give everyone that theme. The colors themselves are in `src/lib/themes.ts`.
+- **Hero background:** set `heroBackground` in `content/site.json` to `none`, `curtain`, `lights`, `skyway`, `horn` or `deco`. Set `showBackgroundPicker` to `false` to remove the selector and give everyone that background. They show only in the `midnight` theme. The pictures are in `public/hero/`.
 
 ## Hosting
 

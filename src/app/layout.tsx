@@ -4,6 +4,7 @@ import "@fontsource-variable/figtree/index.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { backgroundCss, backgroundIds, backgroundScript } from "@/lib/backgrounds";
 import { loadContent, loadSite } from "@/lib/load";
 import { absolute } from "@/lib/site";
 import { themeCss, themes, themeScript } from "@/lib/themes";
@@ -29,13 +30,15 @@ export function generateViewport(): Viewport {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const { theme, showThemePicker } = loadSite();
+  const { theme, showThemePicker, heroBackground, showBackgroundPicker } = loadSite();
+  const css = themeCss + backgroundCss(showBackgroundPicker ? backgroundIds : [heroBackground]);
   return (
-    // The script below may change data-theme before React starts.
-    <html lang="en" data-theme={theme} className="antialiased" suppressHydrationWarning>
+    // The scripts below may change these data attributes before React starts.
+    <html lang="en" data-theme={theme} data-background={heroBackground} className="antialiased" suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: themeCss }} />
+        <style dangerouslySetInnerHTML={{ __html: css }} />
         {showThemePicker && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
+        {showBackgroundPicker && <script dangerouslySetInnerHTML={{ __html: backgroundScript }} />}
       </head>
       <body className="font-sans text-[1.0625rem] leading-relaxed">{children}</body>
     </html>

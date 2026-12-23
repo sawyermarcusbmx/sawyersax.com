@@ -63,6 +63,9 @@ main > section:last-child,
 /* Warm light behind each instrument. */
 .glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--t-accent) 30%, transparent), color-mix(in srgb, var(--t-accent) 9%, transparent) 60%, transparent); }
 
+/* The picture comes from src/lib/backgrounds.ts. Its floor lines up with the performer's feet at the bottom. */
+.hero { background-position: 69% 100%; background-size: cover; background-repeat: no-repeat; }
+
 /* The stage light over the hero photo (Spotlight.tsx) flickers on. */
 .lights-up { animation: lights-up 1.6s ease-out both; }
 @keyframes lights-up { from { opacity: 0; } 40% { opacity: .35; } 48% { opacity: .15; } to { opacity: 1; } }

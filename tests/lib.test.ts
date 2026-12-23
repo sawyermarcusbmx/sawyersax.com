@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
+import { backgroundCss, backgroundIds, isBackgroundId } from '../src/lib/backgrounds.ts';
 import { bookingBody, mailtoLink, readableDate } from '../src/lib/booking.ts';
 import { emailAddress, hasPlaceholder, isPlaceholder, phoneDigits, textList, webUrl } from '../src/lib/content.ts';
 import { parseMedia } from '../src/lib/media.ts';
@@ -63,4 +65,13 @@ test('email draft survives special characters and line breaks', () => {
   assert.equal(parts.subject, 'Booking inquiry: Wedding, Saturday, June 12, 2027');
   assert.equal(parts.body, bookingBody(booking).replace(/\n/g, '\r\n'));
   assert.ok(!query.includes('+'), 'a raw plus sign can turn into a space');
+});
+
+test('every hero background has its pictures, and plain has none', () => {
+  for (const id of backgroundIds.filter((b) => b !== 'none')) {
+    for (const shape of ['wide', 'tall']) assert.ok(existsSync(`public/hero/${id}-${shape}.webp`), `${id}-${shape}`);
+  }
+  assert.equal(backgroundCss(['none']), '');
+  assert.ok(!backgroundCss(['skyway']).includes('curtain'));
+  assert.ok(!isBackgroundId('toString'));
 });
