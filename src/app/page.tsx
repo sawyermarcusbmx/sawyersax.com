@@ -50,7 +50,7 @@ export default function Home() {
         {c.links.length > 0 && <Links links={c.links} />}
         <Booking emailText={c.email} email={emailAddress(c.email)} phoneText={c.phone} phone={phoneDigits(c.phone)} eventTypes={c.eventTypes} />
       </main>
-      <footer className="wrap py-8 text-center text-body">Copyright © <Year built={new Date().getFullYear()} /> {c.name}</footer>
+      <footer className="wrap py-8 text-center text-body">© <Year built={new Date().getFullYear()} /> {c.name}</footer>
     </>
   );
 }
