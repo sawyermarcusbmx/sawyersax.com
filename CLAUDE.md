@@ -27,7 +27,7 @@ Next 16 has breaking changes. Read the relevant guide in `node_modules/next/dist
 
 **Hero backgrounds:** `src/lib/backgrounds.ts` works like the themes: a `data-background` attribute, a saved choice applied by an inline script, and `showBackgroundPicker: false` to drop both the selector and the script. The rules apply only in `midnight`, whose colors are painted into `public/hero/`.
 
-**Scroll effects:** `ScrollReveal.tsx` plays `data-reveal` elements in once (`data-reveal="dots"` presses the fingering dots, `"light"` lights an instrument); the hero depth is CSS only, on a scroll timeline. Everything must stay visible without JavaScript and with reduced motion. The booking card slides in whole (`"right"`); nothing inside the form moves.
+**Scroll effects:** `ScrollReveal.tsx` plays `data-reveal` elements in once (`data-reveal="dots"` presses the fingering dots, `"light"` lights an instrument); the hero depth is CSS only, on a scroll timeline. Everything must stay visible without JavaScript and with reduced motion. The booking card slides in whole (`"right"`); nothing inside the form moves. Slide distances must be in pixels, not `vw`: iPhone Safari cuts the slide short when its address bar shrinks.
 
 **Photos:** `scripts/photos.mjs` resizes `content/photos/` into the gitignored `public/photos/` with a `manifest.json` that `load.ts` reads. There is no image optimizer in a static export, so components use plain `<img>`.
 

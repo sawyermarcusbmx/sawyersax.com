@@ -36,7 +36,7 @@ export function About({ bio, instruments, styles, eventTypes, area }: Props) {
       </div>
       {instruments.length > 0 && (
         <div className="mt-14 sm:mt-20">
-          <h3 className="mb-5 text-3xl">Instruments</h3>
+          <div data-reveal><h3 className="mb-5 text-3xl">Instruments</h3></div>
           <ul className="grid border-t border-line sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] sm:gap-x-8">
             {instruments.map(({ name, detail, photos }, i) => {
               const real = photos.filter((p): p is Photo => !!p && p !== "placeholder");

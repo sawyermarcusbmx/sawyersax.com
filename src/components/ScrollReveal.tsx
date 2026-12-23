@@ -10,12 +10,23 @@ import { useEffect } from "react";
 export function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // How far a full-width block travels to come from just past the edge of the screen.
+    const main = document.querySelector("main");
+    const measure = () => {
+      const wide = document.documentElement.clientWidth;
+      main?.style.setProperty("--edge", `${Math.round(wide / 2 + Math.min(wide / 2, 576))}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
     // Lights wait until the instrument is well up the screen; the rest play near the bottom edge.
     const stops = [
-      play("[data-reveal]:not([data-reveal=light])", { rootMargin: "0px 0px -12% 0px" }),
+      play("[data-reveal]:not([data-reveal=light])", { rootMargin: "0px 0px -5% 0px" }),
       play("[data-reveal=light]", { rootMargin: "0px 0px -40% 0px", threshold: 0.3 }),
     ];
-    return () => stops.forEach((stop) => stop());
+    return () => {
+      window.removeEventListener("resize", measure);
+      stops.forEach((stop) => stop());
+    };
   }, []);
   return null;
 }
@@ -32,6 +43,8 @@ function play(selector: string, options: IntersectionObserverInit) {
   }, options);
   for (const el of waiting) {
     el.setAttribute("data-waiting", "");
+    // Off to the side, a lazy photo would only load once it had already slid in.
+    for (const img of el.querySelectorAll("img")) img.loading = "eager";
     observer.observe(el);
   }
   return () => {

@@ -81,13 +81,19 @@ main > section:last-child,
 @keyframes hero-drift { to { transform: translateY(30%); } }
 @keyframes hero-dim { to { opacity: .6; } }
 
-/* Sections play in as they arrive, each from the other side to the last. ScrollReveal.tsx sets and clears data-waiting. */
-main { --from: clamp(2rem, 5vw, 4rem); overflow-x: clip; }
-main > section:nth-child(even) { --from: clamp(-4rem, -5vw, -2rem); }
-[data-reveal=right] { --from: clamp(2rem, 5vw, 4rem); }
-:is([data-reveal=true], [data-reveal=right]) { transition: opacity 1.1s ease-out, translate 1.1s cubic-bezier(.2, .7, .2, 1); }
-:is([data-reveal=true], [data-reveal=right]):nth-child(2) { transition-delay: .12s; }
-:is([data-reveal=true], [data-reveal=right]):nth-child(n+3) { transition-delay: .24s; }
+/*
+ * Sections glide in from the edge of the screen, each from the other side to the last. ScrollReveal.tsx sets and
+ * clears data-waiting, and sets --edge in pixels: with vw, iPhone Safari drops the slide whenever its address bar
+ * shrinks. The marked element stays put, so the browser can tell when it is reached; its children move.
+ */
+main { --from: var(--edge); overflow-x: clip; }
+main > section:nth-child(even) { --from: calc(-1 * var(--edge)); }
+[data-reveal=right] { --from: var(--edge); }
+:is([data-reveal=true], [data-reveal=right]) > * {
+  transition: translate 2.2s cubic-bezier(.3, .2, .2, 1) var(--wait, 0s), color .15s, background-color .15s, border-color .15s;
+}
+li[data-reveal=true]:nth-child(2) { --wait: .15s; }
+li[data-reveal=true]:nth-child(n+3) { --wait: .3s; }
 [data-reveal=dots] .pressed { transform-box: fill-box; transform-origin: center; transition: fill-opacity .3s, scale .6s cubic-bezier(.3, 2, .5, 1); }
 /* The light over each instrument flickers on, one after the next. */
 [data-reveal=light]::before, [data-reveal=light] > button img {
@@ -98,7 +104,7 @@ main > section:nth-child(even) { --from: clamp(-4rem, -5vw, -2rem); }
   [data-reveal=light]::before, [data-reveal=light] > button img { transition-delay: calc(var(--turn) * .35s), calc(var(--turn) * .35s), 0s; }
 }
 @media screen {
-  :is([data-reveal=true], [data-reveal=right])[data-waiting] { opacity: 0; translate: var(--from) 0; transition: none; }
+  :is([data-reveal=true], [data-reveal=right])[data-waiting] > * { translate: var(--from) 0; transition: none; will-change: translate; }
   [data-reveal=dots][data-waiting] .pressed { fill-opacity: 0; scale: .7; transition: none; }
   [data-reveal=light][data-waiting]::before { opacity: 0; transition: none; }
   [data-reveal=light][data-waiting] > button img { filter: brightness(.3); transition: none; }
