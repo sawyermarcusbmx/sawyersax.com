@@ -90,11 +90,11 @@ main { --from: var(--edge); overflow-x: clip; }
 main > section:nth-child(even) { --from: calc(-1 * var(--edge)); }
 [data-reveal=right] { --from: var(--edge); }
 :is([data-reveal=true], [data-reveal=right]) > * {
-  transition: translate 2.2s cubic-bezier(.3, .2, .2, 1) var(--wait, 0s), color .15s, background-color .15s, border-color .15s;
+  transition: translate 1.1s cubic-bezier(.3, .2, .2, 1) var(--wait, 0s), color .15s, background-color .15s, border-color .15s;
 }
-li[data-reveal=true]:nth-child(2) { --wait: .15s; }
-li[data-reveal=true]:nth-child(n+3) { --wait: .3s; }
-[data-reveal=dots] .pressed { transform-box: fill-box; transform-origin: center; transition: fill-opacity .3s, scale .6s cubic-bezier(.3, 2, .5, 1); }
+li[data-reveal=true]:nth-child(2) { --wait: .075s; }
+li[data-reveal=true]:nth-child(n+3) { --wait: .15s; }
+[data-reveal=dots] .pressed { transform-box: fill-box; transform-origin: center; transition: fill-opacity .15s, scale .3s cubic-bezier(.3, 2, .5, 1); }
 /* The light over each instrument flickers on, one after the next. */
 [data-reveal=light]::before, [data-reveal=light] > button img {
   --flicker: linear(0, .35 40%, .15 48%, 1);

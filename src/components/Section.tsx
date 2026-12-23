@@ -9,7 +9,7 @@ export function Heading({ id, title, note }: { id: string; title: string; note: 
     <header data-reveal className="mb-8 sm:mb-12">
       <svg viewBox="0 0 150 20" width="150" height="20" aria-hidden data-reveal="dots" className="mb-4 stroke-accent stroke-[1.5]">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={10 + i * 22 + (i > 2 ? 18 : 0)} cy="10" r="7" className={i < NOTES[note] ? "pressed fill-accent" : "fill-none"} style={{ transitionDelay: `${i * 0.16}s` }} />
+          <circle key={i} cx={10 + i * 22 + (i > 2 ? 18 : 0)} cy="10" r="7" className={i < NOTES[note] ? "pressed fill-accent" : "fill-none"} style={{ transitionDelay: `${i * 0.08}s` }} />
         ))}
         <line x1="74" x2="74" y1="3" y2="17" />
       </svg>
