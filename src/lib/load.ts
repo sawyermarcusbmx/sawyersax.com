@@ -35,6 +35,14 @@ function photoSlot(field: string, value: unknown): PhotoSlot {
 const percent = (value: unknown, fallback: number) =>
   typeof value === "number" && value >= 0 && value <= 100 ? value : fallback;
 
+/** Credit line for borrowed photos, or null. */
+function credit(value: unknown) {
+  const c = object(value);
+  const by = text(c.by);
+  return by ? { by, note: text(c.note), href: webUrl(c.url), license: text(c.license), licenseHref: webUrl(c.licenseUrl), changes: text(c.changes) } : null;
+}
+export type Credit = NonNullable<ReturnType<typeof credit>>;
+
 /** The address of a recording in audio/, or null when the value is not one. */
 function recording(name: string, value: unknown) {
   const file = text(value).match(/^audio\/([^/]+\.(?:m4a|mp3))$/)?.[1];
@@ -76,7 +84,7 @@ export function loadContent() {
     photoAlt: text(profile.photoAlt),
     spotlight: { x: percent(object(profile.spotlight).x, 50), y: percent(object(profile.spotlight).y, 96) },
     instruments: rows(profile.instruments)
-      .map((i) => ({ name: text(i.name), detail: text(i.detail), photos: textList(i.photos).map((p) => photoSlot("instrument photo", p)) }))
+      .map((i) => ({ name: text(i.name), detail: text(i.detail), photos: textList(i.photos).map((p) => photoSlot("instrument photo", p)), credit: credit(i.credit) }))
       .filter((i) => i.name),
     styles: textList(profile.styles),
     eventTypes: textList(profile.eventTypes),

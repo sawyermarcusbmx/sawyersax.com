@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import Markdown from "react-markdown";
-import type { Photo, PhotoSlot } from "@/lib/load";
+import type { Credit, Photo, PhotoSlot } from "@/lib/load";
 import { PhotoGallery } from "./PhotoGallery";
 import { Section } from "./Section";
 
 interface Props {
   bio: string;
-  instruments: { name: string; detail: string; photos: PhotoSlot[] }[];
+  instruments: { name: string; detail: string; photos: PhotoSlot[]; credit: Credit | null }[];
   styles: string[];
   eventTypes: string[];
   area: string;
@@ -38,7 +38,7 @@ export function About({ bio, instruments, styles, eventTypes, area }: Props) {
         <div className="mt-14 sm:mt-20">
           <div data-reveal><h3 className="mb-5 text-3xl">Instruments</h3></div>
           <ul className="grid border-t border-line sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] sm:gap-x-8">
-            {instruments.map(({ name, detail, photos }, i) => {
+            {instruments.map(({ name, detail, photos, credit }, i) => {
               const real = photos.filter((p): p is Photo => !!p && p !== "placeholder");
               return (
               <li key={i} data-reveal className="border-b border-line py-5">
@@ -51,6 +51,13 @@ export function About({ bio, instruments, styles, eventTypes, area }: Props) {
                 )}
                 <p className="font-display text-xl font-medium text-accent">{name}</p>
                 {detail && <p className="mt-1 text-body">{detail}</p>}
+                {credit && (
+                  <p className="mt-2 text-xs text-body [&_a]:underline [&_a]:underline-offset-2">
+                    {credit.note && `${credit.note}. `}Photos: {credit.href ? <a href={credit.href} target="_blank" rel="noopener">{credit.by}</a> : credit.by}
+                    {credit.license && <>, {credit.licenseHref ? <a href={credit.licenseHref} target="_blank" rel="noopener license">{credit.license}</a> : credit.license}</>}
+                    {credit.changes && `, ${credit.changes}`}
+                  </p>
+                )}
               </li>
               );
             })}

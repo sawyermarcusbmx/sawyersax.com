@@ -7,7 +7,7 @@
   "region": "Tampa Bay",
   "area": "{city}, FL, traveling throughout the {region} Area",
   "links": [
-    { "label": "Instagram", "url": "[Instagram link]" },
+    { "label": "Instagram", "url": "" },
     { "label": "TikTok", "url": "https://www.tiktok.com/@progress.779" },
     { "label": "YouTube", "url": "https://www.youtube.com/@sawyersax" }
   ],
@@ -20,7 +20,8 @@
   "sharePhoto": "marcus-sunset.jpg",
   "instruments": [
     { "name": "Alto Sax", "detail": "Selmer Mark VII", "photos": ["alto-sax.png", "alto-sax-closeup.png"] },
-    { "name": "Tenor Sax", "detail": "King", "photos": ["[Photo file name]"] },
+    { "name": "Tenor Sax", "detail": "King", "photos": ["tenor-sax.png", "tenor-sax-closeup.png"],
+      "credit": { "note": "Similar horn shown", "by": "themusicgrove", "url": "https://www.flickr.com/photos/65300004@N06/6330346178", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "changes": "background removed" } },
     { "name": "Soprano Sax", "detail": "Yamaha YSS-475 II", "photos": ["soprano-sax.png", "soprano-sax-closeup.png"] }
   ],
   "styles": [

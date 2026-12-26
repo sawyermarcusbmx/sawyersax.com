@@ -14,7 +14,7 @@ What's left before the site is finished. `npm run placeholders` lists every `[pl
 - [x] Booking email (public, so use a dedicated address)
 - [x] Booking phone (public; a stand-in for now, in `content/profile.json`)
 - [x] TikTok and YouTube links
-- [ ] Instagram link
+- [ ] Set up his Instagram, then paste its address into the empty Instagram `url` under `links`. Its card stays hidden until then
 
 Other files
 - [x] Bio: `content/about.md`
@@ -27,7 +27,7 @@ Other files
 
 Put the files in `content/photos/` and their names in `content/profile.json`.
 - [x] Alto and soprano photos
-- [ ] Tenor photo, then its file name in the tenor's `photos` list
+- [ ] Photos of his own tenor. The King Super 20 there now is a stand-in from Flickr: replace `tenor-sax.png` and `tenor-sax-closeup.png`, then delete the tenor's `credit` in `content/profile.json`
 - [x] Hero photo, portrait shape, plus a short description in `photoAlt`
 - [x] Logo, or set `logo` to `""` to show just the name
 
@@ -41,7 +41,8 @@ Put the files in `content/photos/` and their names in `content/profile.json`.
 
 - [x] Merge the `nextjs` branch into `main` and push (this updates the live site)
 - [ ] Check https://sawyersax.com and https://www.sawyersax.com on a phone and a computer
-- [ ] Confirm **Enforce HTTPS** is on in the repository's Pages settings
+- [x] Confirm **Enforce HTTPS** is on in the repository's Pages settings
 - [ ] Play both tracks and all three videos on a phone
-- [ ] Send a test booking from a phone and a computer, to check that the email draft opens
-- [ ] Run `npm run placeholders` and get "No placeholders left", which also lets search engines list the site
+- [ ] Send a test booking from a phone and a computer, to check that the email draft opens and arrives at the booking address
+- [x] Run `npm run placeholders` and get "No placeholders left", which also lets search engines list the site
+- [ ] Add the site to Google Search Console and submit `https://sawyersax.com/sitemap.xml`, to get listed sooner
