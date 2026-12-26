@@ -36,3 +36,9 @@ export function mailtoLink(email: string, b: Booking): string {
   const to = encodeURIComponent(email).replace(/%40/g, '@');
   return `mailto:${to}?subject=${encodeURIComponent(bookingSubject(b))}&body=${encodeURIComponent(body)}`;
 }
+
+/** Opens a text with a first line written. iPhones and Androids disagree on the separator; both accept "?&". */
+export function smsLink(phone: string, name: string): string {
+  const first = name.trim().split(/\s+/)[0];
+  return `sms:${phone}?&body=${encodeURIComponent(`Hi ${first}, I'd like to book you for a gig.`)}`;
+}

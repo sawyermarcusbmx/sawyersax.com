@@ -3,6 +3,8 @@ node_modules/
 /out/
 # made from content/photos by scripts/photos.mjs
 /public/photos/
+# copied from audio by the same script
+/public/audio/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store

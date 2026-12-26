@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import { type MouseEvent, useEffect, useState } from "react";
 import type { Media } from "@/lib/media";
 
-/** Shows a thumbnail; YouTube's player only loads once someone presses play. */
+/** Shows a thumbnail; the video's player only loads once someone presses play. */
 export function VideoPlayer({ title, media, large }: { title: string; media: Media; large: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [sharp, setSharp] = useState<string | null>(null);
@@ -35,7 +35,7 @@ export function VideoPlayer({ title, media, large }: { title: string; media: Med
   }
 
   const play = (event: MouseEvent) => {
-    // Let people open YouTube in a new tab the usual ways.
+    // Let people open the video in a new tab the usual ways.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     setPlaying(true);

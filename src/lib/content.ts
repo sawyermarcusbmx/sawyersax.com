@@ -47,3 +47,37 @@ export function emailAddress(value: unknown): string | null {
   const raw = text(value);
   return /^[^\s@<>?&,;:"]+@[^\s@<>?&,;:"]+\.[^\s@<>?&,;:"]+$/.test(raw) ? raw : null;
 }
+
+/** "Jazz", "Blues", "R&B" becomes "jazz, blues and R&B", for use inside a sentence. */
+function inSentence(items: string[]): string {
+  const words = items.map((item) => (/^\p{Lu}\p{Ll}/u.test(item) ? item[0].toLowerCase() + item.slice(1) : item));
+  return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
+}
+
+/** Swaps every {key} in any text inside `value` for that detail. An unknown key is a typo, so it throws. */
+export function fillDetails<T>(value: T, details: Record<string, string>): T {
+  if (typeof value === 'string') {
+    return value.replace(/\{(\w+)\}/g, (token, key) => {
+      if (!Object.hasOwn(details, key)) throw new Error(`content/: ${token} is not a detail in profile.json. Use one of: ${Object.keys(details).join(', ')}.`);
+      return details[key];
+    }) as T;
+  }
+  if (Array.isArray(value)) return value.map((v) => fillDetails(v, details)) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillDetails(v, details)])) as T;
+  }
+  return value;
+}
+
+/** The details other content can use as {key}: each plain text or list of texts at the top of profile.json. */
+export function detailsFrom(profile: Record<string, unknown>): Record<string, string> {
+  const plain: Record<string, string> = {};
+  const built: Record<string, string> = {};
+  for (const [key, value] of Object.entries(profile)) {
+    const isList = Array.isArray(value) && value.every((v) => typeof v === 'string');
+    if (typeof value !== 'string' && !isList) continue;
+    const words = isList ? inSentence(textList(value)) : text(value);
+    (/\{\w+\}/.test(words) ? built : plain)[key] = words;
+  }
+  return { ...plain, ...fillDetails(built, plain) };
+}

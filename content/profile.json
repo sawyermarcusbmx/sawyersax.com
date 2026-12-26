@@ -1,11 +1,21 @@
 {
   "name": "Marcus Sawyer",
   "instrument": "Saxophone",
+  "phone": "727-808-7074",
+  "email": "booking@sawyersax.com",
+  "city": "Trinity",
+  "region": "Tampa Bay",
+  "area": "{city}, FL, traveling throughout the {region} Area",
+  "links": [
+    { "label": "Instagram", "url": "[Instagram link]" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@progress.779" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@sawyersax" }
+  ],
   "pitch": "Smooth enough for dinner. Loud enough for the party.",
-  "searchDescription": "Live jazz, blues and hip-hop sax for restaurants, private parties and small venues across Tampa Bay.",
+  "searchDescription": "Live {styles} sax for {eventTypes} across {region}.",
   "logo": "logo.svg",
   "photo": "marcus.png",
-  "photoAlt": "Marcus Sawyer holding a saxophone in a spotlight, seen from behind",
+  "photoAlt": "{name} holding a saxophone in a spotlight, seen from behind",
   "spotlight": { "x": 50, "y": 97 },
   "sharePhoto": "marcus-sunset.jpg",
   "instruments": [
@@ -15,15 +25,12 @@
   ],
   "styles": [
     "Jazz",
-    "Hip-hop",
-    "Blues"
+    "Blues",
+    "Hip-hop"
   ],
   "eventTypes": [
-    "Small venues",
+    "Restaurants",
     "Private parties",
-    "Restaurants"
-  ],
-  "area": "Trinity, FL, traveling throughout the Tampa Bay Area",
-  "email": "booking@sawyersax.com",
-  "phone": "[phone number]"
+    "Small venues"
+  ]
 }

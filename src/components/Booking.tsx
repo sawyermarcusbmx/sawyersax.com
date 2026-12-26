@@ -1,7 +1,9 @@
+import { smsLink } from "@/lib/booking";
 import { BookingForm } from "./BookingForm";
 import { Heading } from "./Section";
 
 interface Props {
+  name: string;
   emailText: string;
   email: string | null;
   phoneText: string;
@@ -9,7 +11,7 @@ interface Props {
   eventTypes: string[];
 }
 
-export function Booking({ emailText, email, phoneText, phone, eventTypes }: Props) {
+export function Booking({ name, emailText, email, phoneText, phone, eventTypes }: Props) {
   return (
     <section aria-labelledby="book">
       <div className="wrap grid gap-12 py-14 sm:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
@@ -24,7 +26,7 @@ export function Booking({ emailText, email, phoneText, phone, eventTypes }: Prop
             {phone && (
               <p className="mt-5 flex gap-3">
                 <a className="btn-quiet" href={`tel:${phone}`}>Call</a>
-                <a className="btn-quiet" href={`sms:${phone}`}>Text</a>
+                <a className="btn-quiet" href={smsLink(phone, name)}>Text</a>
               </p>
             )}
             {emailText && (

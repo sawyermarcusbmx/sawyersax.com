@@ -47,7 +47,7 @@ export function BookingForm({ email, eventTypes }: { email: string | null; event
 
   return (
     <form ref={form} onSubmit={submit} className="grid content-start gap-5 font-semibold sm:grid-cols-2">
-      <label className="sm:col-span-2">Your name<input className="field" name="name" autoComplete="name" required maxLength={100} onInput={rejectBlank} /></label>
+      <label className="sm:col-span-2">Your name<input className="field" name="name" autoComplete="name" required maxLength={100} placeholder="First and last name" onInput={rejectBlank} /></label>
       <label>Event date<input ref={date} className="field" name="date" type="date" required data-empty={hasDate ? undefined : ""} onChange={(event) => setHasDate(!!event.target.value)} /></label>
       <label>Event type
         <select className="field" name="eventType" required defaultValue="">
@@ -57,7 +57,7 @@ export function BookingForm({ email, eventTypes }: { email: string | null; event
         </select>
       </label>
       <label className="sm:col-span-2">Location<input className="field" name="location" required maxLength={150} placeholder="Venue or city" onInput={rejectBlank} /></label>
-      <label className="sm:col-span-2">Message (optional)<textarea className="field resize-y" name="message" rows={5} maxLength={1200} placeholder="Set length, style, anything else to know" /></label>
+      <label className="sm:col-span-2">Message (optional)<textarea className="field resize-y" name="message" rows={5} maxLength={1200} placeholder="Gig type, style, requests, etc." /></label>
       <p id="help" className="font-normal text-body sm:col-span-2">This opens a ready-written email in your email app. Press send there to finish.</p>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
         <button className="btn" type="submit" aria-describedby="help">Open email draft</button>

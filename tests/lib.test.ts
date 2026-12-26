@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { backgroundCss, backgroundIds, isBackgroundId } from '../src/lib/backgrounds.ts';
-import { bookingBody, mailtoLink, readableDate } from '../src/lib/booking.ts';
-import { emailAddress, hasPlaceholder, isPlaceholder, phoneDigits, textList, webUrl } from '../src/lib/content.ts';
+import { bookingBody, mailtoLink, readableDate, smsLink } from '../src/lib/booking.ts';
+import { detailsFrom, emailAddress, fillDetails, hasPlaceholder, isPlaceholder, phoneDigits, textList, webUrl } from '../src/lib/content.ts';
 import { parseMedia } from '../src/lib/media.ts';
 
 const ID = 'aBcDeFgH_-1';
@@ -20,15 +20,16 @@ test('reads every common YouTube link shape', () => {
   ]) assert.equal(parseMedia(link)?.videoId, ID, link);
 });
 
-test('reads playlists, Spotify and Apple Music', () => {
+test('reads playlists, TikTok, Spotify and Apple Music', () => {
   assert.match(parseMedia('https://www.youtube.com/playlist?list=PL1234567890ab')!.embed, /videoseries\?list=PL1234567890ab$/);
+  assert.equal(parseMedia('https://www.tiktok.com/@some.one/video/7717457856521456909?lang=en')!.embed, 'https://www.tiktok.com/player/v1/7717457856521456909?rel=0');
   assert.equal(parseMedia('https://open.spotify.com/intl-de/track/abc123?si=1')!.embed, 'https://open.spotify.com/embed/track/abc123');
   assert.equal(parseMedia('https://music.apple.com/us/album/x/123?i=456')!.embed, 'https://embed.music.apple.com/us/album/x/123?i=456');
 });
 
 test('rejects bad links instead of throwing', () => {
   for (const link of ['', null, undefined, 42, '[YouTube link]', 'nope', 'https://', 'javascript:alert(1)',
-    'https://youtube.com/@channel', 'https://youtu.be/short', `https://youtube.com.evil.com/watch?v=${ID}`]) {
+    'https://youtube.com/@channel', 'https://www.tiktok.com/@some.one', 'https://youtu.be/short', `https://youtube.com.evil.com/watch?v=${ID}`]) {
     assert.equal(parseMedia(link), null, String(link));
   }
 });
@@ -49,6 +50,17 @@ test('spots placeholders at any depth', () => {
   assert.ok(hasPlaceholder({ a: ['ok', '[todo]'] }));
   assert.ok(!hasPlaceholder({ a: ['ok'], b: null }));
   assert.deepEqual(textList([' a ', '', null, 'b']), ['a', 'b']);
+});
+
+test('fills in shared details from the profile', () => {
+  const details = detailsFrom({ name: 'Ann', city: 'Ybor', area: '{city}, FL', styles: ['Jazz', 'R&B', 'Blues'], links: [{ url: 'x' }] });
+  assert.deepEqual(details, { name: 'Ann', city: 'Ybor', styles: 'jazz, R&B and blues', area: 'Ybor, FL' });
+  assert.deepEqual(fillDetails({ a: ['{name} plays {styles} in {area}.'], n: 1 }, details), { a: ['Ann plays jazz, R&B and blues in Ybor, FL.'], n: 1 });
+  assert.throws(() => fillDetails('{nmae}', details), /nmae/);
+});
+
+test('starts a text message to the first name', () => {
+  assert.equal(smsLink('+15550100199', 'Ann Lee'), "sms:+15550100199?&body=Hi%20Ann%2C%20I'd%20like%20to%20book%20you%20for%20a%20gig.");
 });
 
 test('dates do not shift by time zone', () => {

@@ -1,4 +1,4 @@
 [
-  { "title": "[Track or playlist title]", "url": "[YouTube, Spotify or Apple Music link]", "note": "[Who else is playing]" },
-  { "title": "[Track or playlist title]", "url": "[YouTube, Spotify or Apple Music link]", "note": "" }
+  { "title": "Soprano Test Jam", "url": "audio/sawyersax_marcus_soprano_test-0.m4a", "note": "" },
+  { "title": "Alto Solo", "url": "audio/sawyersax_alto_solo.m4a", "note": "" }
 ]

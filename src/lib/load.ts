@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type BackgroundId, isBackgroundId } from "./backgrounds";
-import { hasPlaceholder, isPlaceholder, text, textList, webUrl } from "./content";
+import { detailsFrom, fillDetails, hasPlaceholder, isPlaceholder, text, textList, webUrl } from "./content";
 import { parseMedia } from "./media";
+import { asset } from "./site";
 import { isThemeId, type ThemeId } from "./themes";
 
 // Reads content/ at build time, so only server components may import this file.
@@ -34,11 +35,19 @@ function photoSlot(field: string, value: unknown): PhotoSlot {
 const percent = (value: unknown, fallback: number) =>
   typeof value === "number" && value >= 0 && value <= 100 ? value : fallback;
 
+/** The address of a recording in audio/, or null when the value is not one. */
+function recording(name: string, value: unknown) {
+  const file = text(value).match(/^audio\/([^/]+\.(?:m4a|mp3))$/)?.[1];
+  if (!file) return null;
+  if (!existsSync(join(process.cwd(), "audio", file))) throw new Error(`content/${name}.json: "audio/${file}" does not exist.`);
+  return asset(`/audio/${encodeURIComponent(file)}`);
+}
+
 /** Entries that cannot play are skipped; untouched placeholders stay visible. */
 function playable(name: string, data: unknown) {
   return rows(data).flatMap((row) => {
-    const item = { title: text(row.title) || "Untitled", note: text(row.note), media: parseMedia(row.url) };
-    if (item.media || isPlaceholder(row.url)) return [item];
+    const item = { title: text(row.title) || "Untitled", note: text(row.note), media: parseMedia(row.url), audio: name === "music" ? recording(name, row.url) : null };
+    if (item.media || item.audio || isPlaceholder(row.url)) return [item];
     console.warn(`content/${name}.json: skipped "${item.title}", its link cannot be played.`);
     return [];
   });
@@ -46,14 +55,14 @@ function playable(name: string, data: unknown) {
 export type Playable = ReturnType<typeof playable>[number];
 
 export function loadContent() {
-  const raw = {
-    profile: object(json("profile")),
+  const facts = object(json("profile"));
+  const raw = fillDetails({
+    profile: facts,
     videos: json("videos"),
     music: json("music"),
-    links: json("links"),
     praise: object(json("quotes")),
     bio: read("content/about.md"),
-  };
+  }, detailsFrom(facts));
   const { profile, praise } = raw;
   return {
     name: text(profile.name) || "Saxophonist",
@@ -77,7 +86,7 @@ export function loadContent() {
     bio: raw.bio.trim(),
     videos: playable("videos", raw.videos),
     tracks: playable("music", raw.music),
-    links: rows(raw.links)
+    links: rows(profile.links)
       .filter((l) => text(l.label) && (webUrl(l.url) || isPlaceholder(l.url)))
       .map((l) => ({ label: text(l.label), href: webUrl(l.url) })),
     quotes: rows(praise.quotes)

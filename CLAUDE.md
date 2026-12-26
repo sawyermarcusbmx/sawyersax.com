@@ -19,7 +19,7 @@ Next 16 has breaking changes. Read the relevant guide in `node_modules/next/dist
 
 ## Architecture
 
-**Content flow:** `content/` → `src/lib/load.ts` → `src/app/page.tsx` → one component per section. `load.ts` is the only file that reads `content/`. It uses `node:fs` at build time, so client components may import only its types. It cleans the data, skips links that cannot be used, and fails the build for a missing photo or unknown theme.
+**Content flow:** `content/` → `src/lib/load.ts` → `src/app/page.tsx` → one component per section. `load.ts` is the only file that reads `content/`. It uses `node:fs` at build time, so client components may import only its types. It cleans the data, skips links that cannot be used, and fails the build for a missing photo or unknown theme. Details used in more than one place live once in `profile.json`; other content refers to them as `{name}`, `{city}`, `{styles}` and so on (`fillDetails` in `src/lib/content.ts`). Never type them out again.
 
 **Placeholders:** a string wholly wrapped in `[square brackets]` is unfilled content. It stays visible, and any one of them adds `noindex`. For `photo`, `logo` and each instrument's `photos`, brackets show a placeholder frame and an empty string removes the slot. The rule exists in both `src/lib/content.ts` and `scripts/placeholders.mjs`; keep them in step. Never replace placeholders with invented facts about the artist.
 
@@ -33,7 +33,7 @@ Next 16 has breaking changes. Read the relevant guide in `node_modules/next/dist
 
 **Base path:** the site must work at the domain root and on a sub-path. Wrap `public/` files in `asset()` or `absolute()` from `src/lib/site.ts`.
 
-**Media:** `src/lib/media.ts` turns YouTube, Spotify and Apple Music links into embed details. Players load only on click.
+**Media:** `src/lib/media.ts` turns YouTube, TikTok, Spotify and Apple Music links into embed details. Players load only on click. A `music.json` `url` such as `audio/song.m4a` plays a file instead: `scripts/photos.mjs` copies `audio/` to the gitignored `public/audio/`.
 
 **Booking form:** `src/lib/booking.ts` builds a `mailto:` link, with "Copy message" as the fallback. This was a deliberate choice over a form service.
 

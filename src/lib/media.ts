@@ -1,7 +1,7 @@
 import { webUrl } from './content.ts';
 
 export interface Media {
-  service: 'YouTube' | 'Spotify' | 'Apple Music';
+  service: 'YouTube' | 'TikTok' | 'Spotify' | 'Apple Music';
   /** Address for the in-page player. */
   embed: string;
   /** Player height in px; null means a 16:9 video. */
@@ -40,6 +40,12 @@ export function parseMedia(value: unknown): Media | null {
   const host = url.hostname.replace(/^(www|m|music)\.(?=youtube)/, '').replace(/^www\./, '');
 
   if (['youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(host)) return parseYouTube(url, host);
+
+  if (host === 'tiktok.com') {
+    const id = url.pathname.match(/^\/@[\w.-]+\/video\/(\d+)\/?$/)?.[1];
+    if (!id) return null;
+    return { service: 'TikTok', embed: `https://www.tiktok.com/player/v1/${id}?rel=0`, height: null, videoId: null, url: href };
+  }
 
   if (host === 'open.spotify.com') {
     const match = url.pathname.match(/^\/(?:intl-[\w-]+\/)?(track|album|playlist|artist|episode)\/(\w+)/);
